@@ -1,0 +1,385 @@
+
+/* ======================================================================
+   Grant Gottlieb — Personal Site
+   styles.css
+   - Apple-inspired clean aesthetic using system fonts and generous white space
+   - Easy theming via CSS variables (see :root)
+   - Responsive layout with a single column that expands into grids
+   - No frameworks required
+   ====================================================================== */
+
+:root {
+  /* ---- Brand palette (tweak freely) ---- */
+  --bg: #ffffff;
+  --text: #0b1221;
+  --muted: #5b6473;
+  --accent: #0c6cf2;        /* primary accent (links, buttons) */
+  --accent-2: #1118270d;    /* subtle background tint */
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --shadow: 0 10px 30px rgba(11,18,33,0.05);
+
+  /* ---- Typography ---- */
+  --font-sans: system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial, sans-serif;
+  --radius: 18px;
+  --maxw: 1100px;
+}
+
+* { box-sizing: border-box; }
+html, body { padding: 0; margin: 0; }
+body {
+  background: linear-gradient(180deg, var(--bg) 0%, var(--accent-2) 120%);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+/* ---- Header / Nav ---- */
+.header {
+  position: sticky; top: 0; z-index: 999;
+  backdrop-filter: saturate(180%) blur(8px);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 14px 0;
+}
+.brand {
+  font-weight: 800; letter-spacing: -0.3px; font-size: 18px;
+}
+.nav a {
+  color: var(--text); text-decoration: none; opacity: 0.85;
+  padding: 8px 12px; border-radius: 10px;
+}
+.nav a:hover, .nav a:focus { opacity: 1; background: var(--accent-2); }
+.nav .right { display: flex; gap: 6px; align-items: center; }
+
+/* ---- Utils ---- */
+.badge {
+  padding: 6px 10px; border: 1px solid var(--border);
+  border-radius: 999px; font-size: 12px; color: var(--muted);
+  background: var(--card);
+}
+.button {
+  background: var(--text);
+  color: white; border: none; border-radius: 999px;
+  padding: 10px 16px; font-weight: 600; cursor: pointer;
+  transition: transform .06s ease, box-shadow .2s ease, opacity .2s ease;
+  box-shadow: var(--shadow);
+}
+.button.secondary {
+  background: var(--accent);
+}
+.button.ghost {
+  background: transparent; color: var(--text); border: 1px solid var(--border);
+}
+.button:hover { transform: translateY(-1px); opacity: 0.95; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ---- Hero ---- */
+.hero {
+  display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center;
+  padding: 48px 0;
+}
+.hero .title { font-size: clamp(32px, 5vw, 54px); line-height: 1.1; letter-spacing: -0.8px; }
+.hero .subtitle { color: var(--muted); font-size: clamp(16px, 2.6vw, 20px); }
+.hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero .headshot {
+  width: 140px; height: 140px; border-radius: 22px; overflow: hidden; border: 1px solid var(--border);
+  background: var(--accent-2); display:flex; align-items:center; justify-content:center;
+}
+.hero .headshot img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (min-width: 900px) {
+  .hero { grid-template-columns: 1.4fr 1fr; }
+  .hero .headshot { justify-self: end; width: 190px; height: 190px; }
+}
+
+/* ---- Sections ---- */
+section { padding: 24px 0 10px; }
+.section-title {
+  display:flex; align-items:center; justify-content:space-between; gap: 12px;
+  margin: 12px 0 16px;
+}
+.section-title h2 {
+  font-size: 22px; margin: 0;
+}
+.section-title .line { flex:1; height: 1px; background: var(--border); }
+
+/* ---- Grids ---- */
+.grid {
+  display: grid; grid-template-columns: 1fr; gap: 16px;
+}
+@media (min-width: 720px) { .grid.cols-2 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 980px) { .grid.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---- Experience & Education cards ---- */
+.item {
+  padding: 18px; display:flex; gap: 14px; align-items:flex-start;
+}
+.item .logo { width: 42px; height: 42px; border-radius: 10px; background: var(--accent-2); }
+.item h3 { font-size: 16px; margin: 0 0 4px; }
+.item .meta { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.item ul { margin: 10px 0 0 18px; padding: 0; }
+.item li { margin: 6px 0; }
+
+/* ---- Project cards ---- */
+.project {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.project .thumb {
+  aspect-ratio: 16 / 9;                 /* uniform thumbnail height */
+  background: var(--accent-2);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;                      /* hides any bleed just in case */
+}
+
+.project .thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;                   /* show entire image (no crop) */
+  object-position: center;               /* center it in the frame */
+}
+
+.project .content { padding: 16px; }
+.project h3 { margin: 0 0 6px; font-size: 16px; }
+.project .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top: 8px; }
+.tag { font-size: 12px; border:1px solid var(--border); padding:4px 8px; border-radius: 999px; color: var(--muted); }
+
+/* ---- Footer ---- */
+.footer {
+  padding: 48px 0 64px; color: var(--muted); font-size: 14px;
+  display:flex; justify-content:space-between; gap: 16px; flex-wrap: wrap;
+  border-top: 1px dashed var(--border);
+}
+
+code.inline { background: var(--accent-2); padding: 2px 6px; border-radius: 6px; }
+a { color: var(--accent); }
+a.button { color: #fff; text-decoration: none; }
+
+/* Small media frame */
+.media-small { width: min(420px, 100%); margin: 0 auto; }
+.media-el { width: 100%; height: auto; border-radius: 12px; display: block; }
+
+/* Make raster avatar images fit the rounded frame */
+.avatar { background: transparent; }          /* no background halo */
+.avatar img.avatar-img {
+  width: 100%; height: 100%;
+  display: block; object-fit: cover;
+  border-radius: 16px;                        /* match .avatar corner */
+}
+/* Bigger top-level view tabs (Profile/Scenes only) */
+.tabs.view-tabs {
+  gap: 12px;
+  margin: 8px 0 16px;
+}
+
+.tabs.view-tabs .tab-btn {
+  font-size: 18px;          /* larger text */
+  font-weight: 700;         /* bolder label */
+  padding: 12px 20px;       /* taller & wider */
+  border-radius: 9999px;    /* extra pill shape */
+  line-height: 1.2;
+}
+
+/* Optional: make them even larger on wider screens */
+@media (min-width: 900px) {
+  .tabs.view-tabs .tab-btn {
+    font-size: 20px;
+    padding: 14px 24px;
+  }
+}
+
+/* Optional: have them expand to fill the row evenly */
+.tabs.view-tabs .tab-btn {
+  flex: 1 1 auto;           /* remove this line if you prefer tight buttons */
+}
+
+/* ==================== Skills ==================== */
+#skills .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(120px, 1fr));
+  gap: 16px;
+}
+@media (max-width: 1000px) { #skills .skills-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px)  { #skills .skills-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.skill {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 14px 10px; border: 1px solid var(--border); border-radius: 14px;
+  background: var(--card); box-shadow: var(--shadow-1);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.skill:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+.skill svg { width: 38px; height: 38px; margin-bottom: 8px; }
+.skill span { font-size: 0.95rem; }
+
+/* Make SVGs inherit theme color */
+.skill svg [stroke], .skill svg [fill] { stroke: currentColor; fill: currentColor; }
+
+/* ==================== Personal: Collage/Bulletin Board ==================== */
+#personal .board {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;     /* center the whole collage */
+  align-items: flex-start;
+  gap: 0;                      /* overlap handled by negative margins */
+  position: relative;
+  padding: 20px;
+}
+
+/* Base tile look — small, pinned, slightly rotated */
+#personal .tile {
+  position: relative;
+  width: 220px;                /* ≈ quarter-width feel on desktop */
+  margin: -22px 14px 42px;     /* negative top margin = gentle overlap */
+  padding: 14px;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+  transform: rotate(var(--r, 0deg));
+  transition: transform .2s ease, box-shadow .2s ease, translate .2s ease;
+  z-index: 1;
+}
+
+/* Bring hovered tile forward and give it a subtle pop */
+#personal .tile:hover {
+  z-index: 10;
+  transform: rotate(var(--r, 0deg)) scale(1.04);
+  box-shadow: var(--shadow-2);
+}
+
+/* Titles & text inside tiles */
+#personal .tile h4 { margin: 0 0 8px; }
+#personal .tile p  { margin: 0; font-size: .95rem; line-height: 1.35; }
+
+/* Photos feel like small pinned prints */
+#personal .tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 160px;           /* keeps pictures “small” */
+  object-fit: cover;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* “photo” variant (keeps white print vibe if you use it) */
+#personal .tile.photo {
+  background: #fff;
+  border: 1px solid var(--border);
+}
+
+/* Push-pin accent */
+#personal .pin {
+  position: absolute;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--accent);
+  right: 10px; top: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.25);
+}
+
+/* Tape accent */
+#personal .tape {
+  position: absolute; left: 12px; top: -8px;
+  width: 64px; height: 18px;
+  background: rgba(255,255,200,.75);
+  transform: rotate(-4deg);
+  border-radius: 4px;
+  border: 1px solid rgba(0,0,0,.08);
+}
+
+/* Slight horizontal jitter to avoid perfect columns */
+#personal .tile:nth-child(6n+1) { margin-left: 4px;  }
+#personal .tile:nth-child(6n+3) { margin-right: 2px; }
+#personal .tile:nth-child(6n+5) { margin-left: -4px; }
+
+/* Chips styling (if you use them) */
+#personal .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+#personal .chip  {
+  border:1px solid var(--border);
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:.85rem;
+  background: var(--card);
+}
+
+/* Responsive tuning — keep the collage feel on small screens */
+@media (max-width: 1024px) {
+  #personal .tile { width: 200px; margin: -18px 12px 36px; }
+  #personal .tile img { max-height: 150px; }
+}
+@media (max-width: 760px) {
+  #personal .board { justify-content: center; }
+  #personal .tile { width: 44vw; max-width: 280px; margin: -16px 10px 32px; }
+  #personal .tile img { max-height: 140px; }
+}
+@media (max-width: 480px) {
+  #personal .tile { width: 86vw; margin: 8px 0 20px; transform: none; }
+  #personal .tile:hover { transform: none; }
+  #personal .tile img { max-height: 180px; }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  #personal .tile, #personal .tile:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Gallery media should fit the column, not 420px fixed */
+#gallery .grid.cols-3 .media-small { width: 100%; margin: 0; }
+
+/* A consistent frame for videos/images (16:9; adjust if you prefer) */
+#gallery .media-frame {
+  aspect-ratio: 16 / 9;
+  background: var(--accent-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Make media fill the frame without distortion */
+#gallery .media-frame > video,
+#gallery .media-frame > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;  /* use 'cover' if you prefer edge-to-edge crop */
+  display: block;
+}
+
+/* Optional: keep captions tidy */
+#gallery figcaption {
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: .75;
+  margin-top: 6px;
+}
+
+    /* overview extras */
+    #overallStats .card {
+      padding: 12px;
+    }
+    #overallStats .card .meta + .stat-val {
+      margin-top: 2px;
+    }

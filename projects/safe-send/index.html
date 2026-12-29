@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Safe Send — Precision Transport Packaging | Grant Gottlieb</title>
+  <meta name="description" content="Precision transport packaging, shock/thermal/vibration-attenuating packaging system with data logging and validation testing." />
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+  <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml" />
+
+  <!-- Overrides to match index formatting -->
+  <style>
+    a { text-decoration: none; color: inherit; }
+    a:hover, a:focus { opacity: 0.95; }
+    a.button { color: #fff !important; }
+    .button.ghost { color: var(--text) !important; background: transparent; border: 1px solid var(--border); }
+    .button.ghost:hover { background: var(--accent-2); }
+
+    /* Donut icon tiles (transparent, uniform) */
+    .item .logo {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: transparent; border: 0; box-shadow: none;
+    }
+    .item .logo::after {
+      content: ""; width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid var(--text); background: transparent; display: block;
+    }
+
+    /* Gray placeholders when images are missing */
+    .blank-gray { background: #eef1f5; border: 1px dashed var(--border); }
+    .thumb.blank-gray { aspect-ratio: 16/9; }
+
+    /* Headshot size (keeps your current scaling) */
+    .hero .headshot { width: 220px; height: 220px; }
+    @media (min-width: 900px) {
+      .hero .headshot { width: 320px; height: 320px; }
+    }
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <div class="left"><a href="../../index.html" class="brand">Grant Gottlieb</a></div>
+    <nav class="right"><a href="../../index.html#projects">← Back to Projects</a></nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- =============================== Hero =============================== -->
+  <section class="hero" id="top">
+    <div>
+      <div class="badge">Senior Design • Product + Test</div>
+      <h1 class="title">Safe Send — Precision Transport Packaging</h1>
+      <p class="subtitle">
+        Precision component packaging that protects high-value assemblies from shock, vibration, heat, and humidity while logging the trip.
+      </p>
+      <div class="actions">
+        <!-- EDIT ME: put your actual PDF path -->
+        <a class="button ghost" href="#overview">Overview</a>
+        <a class="button ghost" href="#my-role">My Role</a>
+        <a class="button secondary" href="../../assets/docs/FDR-Safe-Send.pdf" target="_blank" rel="noopener">Final Design Review</a>
+      </div>
+    </div>
+    <div class="headshot card">
+      <!-- If you don’t have a hero image yet, replace the <img> with: <div class="headshot card blank-gray"></div> -->
+      <img src="../../assets/images/projects/safe-send/safesend.png" alt="Safe Send assembled prototype" style="width: 320px; height: auto;">
+    </div>
+  </section>
+
+  <section id="overview">
+    <div class="section-title"><h2>Overview</h2><div class="line"></div></div>
+    <article class="card item">
+      <div>
+        <p>
+          Two-box isolation system: rigid outer frame and a suspended inner payload box on springs/wire-rope isolators.
+          Onboard sensors captures acceleration, temperature, and humidity to an SD card. My specific roles on the team focused on FEA and 3D Printing efforts.
+          <!-- EDIT ME: Add 2–3 sentences with your specific contributions/results. -->
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>My Role</h2>
+      <div class="line"></div>
+    </div>
+    <div class="grid cols-3">
+      <article class="card item">
+        <div>
+          <h3>Project Management</h3>
+          <ul>
+            <li>Organized and coordinated weekly meetings.</li>
+            <li>Developed meeting agendas and documented progress.</li>
+            <li>Spearheaded group efforts for design reviews and reports.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card item">
+        <div>
+          <h3>Finite Element Analysis</h3>
+          <ul>
+            <li>Developed a transient thermal response model in Ansys to predict heat exposure.</li>
+            <li>Shock modeling for spring sizing; test planning and data collection.</li>
+            <li>Vibration modal analysis to ensure damping effect.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card item">
+        <div>
+          <h3>Manufacturing</h3>
+          <ul>
+            <li>Isolation system CAD & build.</li>
+            <li>3D printed structure and clamping mechanism.</li>
+            <li>Utilized rubber gasket to provide protective seal.</li>
+            <li>Created detailed manufacturing and assembly drawings.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+  
+  <footer class="container footer">
+    <div>&copy; <span id="year"></span> Grant Gottlieb</div>
+  </footer>
+  <script src="../../assets/js/script.js"></script>
+  </body>
+  </html>

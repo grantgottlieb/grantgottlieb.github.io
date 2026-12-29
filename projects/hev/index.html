@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hybrid Electric Vehicle — Projects Suite | Grant Gottlieb</title>
+  <meta name="description" content="Three linked projects: parallel HEV drive-cycle model, PMAC motor drive controls, and Li-ion battery performance." />
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+  <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml" />
+
+  <!-- Formatting to match index -->
+  <style>
+    a { text-decoration: none; color: inherit; }
+    a:hover, a:focus { opacity: 0.95; }
+    a.button { color: #fff !important; }
+    .button.ghost { color: var(--text) !important; background: transparent; border: 1px solid var(--border); }
+    .button.ghost:hover { background: var(--accent-2); }
+
+    .item .logo {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: transparent; border: 0; box-shadow: none;
+    }
+    .item .logo::after {
+      content: ""; width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid var(--text); background: transparent; display: block;
+    }
+
+    .blank-gray { background: #eef1f5; border: 1px dashed var(--border); }
+    .thumb.blank-gray { aspect-ratio: 16/9; }
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <div class="left"><a href="../../index.html" class="brand">Grant Gottlieb</a></div>
+    <nav class="right"><a href="../../index.html#projects">← Back to Projects</a></nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero" id="top">
+    <div>
+      <div class="badge">Vehicle Systems • Controls • Energy</div>
+      <h1 class="title">Hybrid Electric Vehicle — Projects Suite</h1>
+      <p class="subtitle">Vehicle-level power split, motor drive control, and battery performance—three views of one system.</p>
+      <div class="actions">
+        <a class="button ghost" href="#" aria-disabled="true" onclick="return false;">Parallel HEV (PDF coming soon)</a>
+        <a class="button ghost" href="#" aria-disabled="true" onclick="return false;">PMAC Drive (PDF coming soon)</a>
+        <a class="button ghost" href="#" aria-disabled="true" onclick="return false;">Battery (PDF coming soon)</a>
+      </div>
+    </div>
+    <div class="headshot card">
+      <img src="../../assets/images/projects/hev/hev.jpg" alt="Hybrid Electric Vehicle studies collage">
+    </div>
+  </section>
+
+  <!-- Parallel HEV -->
+  <section>
+    <div class="section-title"><h2>1) Parallel HEV — Drive-Cycle Simulation</h2><div class="line"></div></div>
+    <article class="card item">
+      <div class="logo"></div>
+      <div>
+        <p>
+          MATLAB/Simulink model of a parallel HEV with supervisory control to maintain SOC near 0.5, and CVT logic.
+          Evaluated UDDS (city), HWFET (highway), and US06 (aggressive) cycles for fuel economy, power split, and SOC behavior.
+        </p>
+        <ul>
+          <li><strong>UDDS:</strong> best mpg via low-speed electric assist + frequent regen.</li>
+          <li><strong>HWFET:</strong> mid-range mpg; higher drag and fewer regen events.</li>
+          <li><strong>US06:</strong> lowest mpg due to high power demand; regen spikes possible.</li>
+        </ul>
+      </div>
+    </article>
+    <div class="grid cols-3" style="margin-top:12px;">
+      <div class="thumb blank-gray card" role="img" aria-label="Top-level Simulink diagram placeholder"></div>
+      <div class="thumb blank-gray card" role="img" aria-label="Power split vs time placeholder"></div>
+      <div class="thumb blank-gray card" role="img" aria-label="SOC vs time placeholder"></div>
+    </div>
+  </section>
+
+  <!-- PMAC Drive -->
+  <section>
+    <div class="section-title"><h2>2) PMAC Motor Drive — Sine-Triangle PWM + 3rd Harmonic</h2><div class="line"></div></div>
+    <article class="card item">
+      <div class="logo"></div>
+      <div>
+        <p>
+          DC source + LC filter → three-phase inverter → PMAC machine with dq-current control.
+          Sine–triangle PWM with third-harmonic injection increases modulation headroom; torque steps (0 → ±400 Nm) at 500 rpm validate response.
+        </p>
+        <ul>
+          <li>dq current tracking; phase voltages/currents.</li>
+          <li>DC-link dynamics vs battery current under load/regen.</li>
+        </ul>
+      </div>
+    </article>
+    <div class="grid cols-3" style="margin-top:12px;">
+      <div class="thumb blank-gray card" role="img" aria-label="dq currents placeholder"></div>
+      <div class="thumb blank-gray card" role="img" aria-label="phase v/i placeholder"></div>
+      <div class="thumb blank-gray card" role="img" aria-label="DC link & battery current placeholder"></div>
+    </div>
+  </section>
+
+  <!-- Battery -->
+  <section>
+    <div class="section-title"><h2>3) Battery Performance — Equivalent Circuit & Efficiency</h2><div class="line"></div></div>
+    <article class="card item">
+      <div class="logo"></div>
+      <div>
+        <p>
+          First-order equivalent-circuit Li-ion model with OCV–SOC table and Coulomb counting. Compared round-trip efficiency under 0.2C vs 2C cycles and estimated energy for an aggressive drive window.
+        </p>
+        <ul>
+          <li><strong>0.2C/0.2C:</strong> highest efficiency (lowest losses).</li>
+          <li><strong>2C/0.2C:</strong> moderate efficiency; fast charge raises losses.</li>
+          <li><strong>2C/2C:</strong> lowest efficiency due to high current both ways.</li>
+        </ul>
+      </div>
+    </article>
+    <div class="grid cols-3" style="margin-top:12px;">
+      <div class="thumb blank-gray card" role="img" aria-label="Voltage vs time placeholder"></div>
+      <div class="thumb blank-gray card" role="img" aria-label="Current vs time placeholder"></div>
+      <div class="thumb blank-gray card" role="img" aria-label="SOC vs time placeholder"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="container footer">
+  <div>&copy; <span id="year"></span> Grant Gottlieb</div>
+</footer>
+<script src="../../assets/js/script.js"></script>
+</body>
+</html>
