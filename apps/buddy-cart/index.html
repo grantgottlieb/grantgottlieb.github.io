@@ -300,6 +300,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
 </script>
 <script>
+
+</script>
+<script>
 /* Buddy Cart: course data and the code that turns it into places.
    Units are metres. Heading 0 points to -z. Control point: [x, z, height, half width, edge]
    edge: 'g' soft shoulder then a fence, 'r' fence at the road edge, 'o' open edge you can fall from.
@@ -690,6 +693,11 @@ const OUTFITS = {
   gi: ['Martial arts', (a, b, sk) => [...torso(a, .94), ...limbs(a, sk, .46, .23), ['cone', [.26, .34, .06], [0, .68, -.31], sk, [.12, 0, PI]], ['box', [.1, .56, .06], [-.13, .54, -.32], darker(a, .88), [.12, 0, .36]], ['box', [.1, .56, .06], [.13, .54, -.33], darker(a, .88), [.12, 0, -.36]], ['cyl', [.94, .11, .7], [0, .24, 0], b], ['sph', [.16, .13, .12], [0, .24, -.36], b], ...both(s => [['box', [.08, .24, .04], [s * .08, .1, -.37], b, [0, 0, s * .3]]])]],
   robe: ['Robe', (a, b, sk) => [['cyl', [1.16, .8, .92], [0, .34, .02], a, null, { top: .62 }], ['sph', [.76, .4, .56], [0, .72, 0], a], ...limbs(a, sk, .46, .28), ...both(s => [['box', [.1, .66, .05], [s * .12, .46, -.4], b, [-.2, 0, s * .06]], ['cyl', [.36, .1, .36], [s * .4, .44, -.36], b, [1.2, 0, -s * .4]]]), ['box', [.5, .36, .12], [0, .42, .6], '#8a3a4a'], ['box', [.44, .3, .15], [0, .42, .6], '#fff4e4']]],
   rock: ['Rock star', (a, b, sk) => [...torso(a, .9), ...limbs(a, sk, .43, .22), ['box', [.24, .5, .08], [0, .5, -.3], b, [.12, 0, 0]], ...both(s => [['box', [.13, .44, .07], [s * .19, .58, -.31], darker(a, 1.7), [.12, 0, s * .3]], ...[0, 1, 2].map(i => ['cone', [.07, .12, .07], [s * (.26 + i * .09), .86 - i * .05, 0], '#c4ccd8'])]), ['sph', [.58, .56, .16], [-.12, .3, .52], '#d8392f'], ['sph', [.44, .42, .17], [.04, .56, .52], '#d8392f'], ['cyl', [.18, .03, .18], [-.04, .42, .62], '#15161c', [1.57, 0, 0]], ['box', [.09, 1, .07], [.32, .98, .54], '#8a5230', [0, 0, -.55]], ['box', [.17, .24, .08], [.6, 1.42, .54], '#15161c', [0, 0, -.55]]]],
+  engineer: ['Engineer', (a, b, sk) => [...torso(a, .86), ...limbs(sk, sk, .42, .18), ...both(s => [['sph', [.34, .32, .36], [s * .39, .56, -.05], a], ['cyl', [.24, .05, .24], [s * .43, .45, -.15], darker(a, .8), [1, 0, -s * .35]], ['box', [.17, .07, .06], [s * .1, .79, -.24], a, [0, 0, s * .5]]]), ['box', [.09, .42, .05], [0, .5, -.34], b, [.12, 0, 0]], ['box', [.1, .08, .06], [0, .72, -.3], b], ['box', [.17, .15, .05], [.23, .58, -.31], '#ffffff'], ['box', [.03, .14, .03], [.19, .67, -.32], '#d8392f'], ['box', [.03, .14, .03], [.24, .67, -.32], '#2f64c0'], ['box', [.03, .14, .03], [.29, .67, -.32], '#15161c'], ['cyl', [.82, .08, .62], [0, .16, 0], '#5a3424'], ['cyl', [.15, .95, .15], [.12, .66, .5], '#2f64c0', [0, 0, -.5]], ['cyl', [.15, .95, .15], [-.1, .66, .54], '#ffffff', [0, 0, .5]], ['cyl', [.16, .12, .16], [-.1, .66, .54], '#d8392f', [0, 0, .5]]]],
+  lifter: ['Powerlifter', (a, b, sk) => [['cyl', [.7, .3, .54], [0, .1, 0], a], ['cyl', [.62, .5, .48], [0, .44, 0], a, null, { top: 1.45 }], ['sph', [1.12, .46, .58], [0, .7, .04], sk], ['cyl', [.74, .17, .58], [0, .27, 0], b], ['box', [.2, .15, .07], [0, .27, -.3], '#ffd23f'], ...both(s => [['box', [.13, .5, .5], [s * .2, .74, 0], a, [0, 0, s * .12]], ['sph', .48, [s * .64, .74, .02], sk], ['sph', [.37, .54, .37], [s * .77, .48, -.12], sk, [.7, 0, s * .15]], ['sph', [.29, .5, .29], [s * .6, .36, -.42], sk, [1.3, 0, -s * .5]], ['sph', .26, [s * .42, .46, -.6], sk], ['cyl', [.27, .12, .27], [s * .5, .42, -.52], b, [1.3, 0, -s * .5]], ['cyl', [.78, .11, .78], [s * .82, .98, .56], '#d8392f', [0, 0, 1.57]], ['cyl', [.6, .1, .6], [s * .95, .98, .56], '#2f64c0', [0, 0, 1.57]], ['cyl', [.2, .06, .2], [s * 1.03, .98, .56], '#c4ccd8', [0, 0, 1.57]]]), ['sph', [.6, .28, .36], [0, .87, .08], sk], ['cyl', [.07, 2.2, .07], [0, .98, .56], '#c4ccd8', [0, 0, 1.57]]]],
+  coder: ['Programmer', (a, b, sk) => [...torso(a, .92), ...limbs(a, sk, .43, .23), ['tor', [.56, .5, 1], [0, .83, .1], a, [1.4, 0, 0]], ['sph', [.52, .4, .3], [0, .78, .3], a], ['box', [.44, .2, .1], [0, .3, -.29], darker(a, .8)], ['cyl', [.03, .26, .03], [-.08, .62, -.34], b], ['cyl', [.03, .26, .03], [.08, .62, -.34], b], ['box', [.92, .62, .07], [0, .56, .6], '#343d50', [-.12, 0, 0]], ['box', [.82, .52, .03], [0, .56, .65], '#101820', [-.12, 0, 0]], ...[[-.2, .72, .34], [-.12, .62, .3], [-.05, .52, .44], [-.18, .42, .24]].map(([x, y, w], i) => ['box', [w, .045, .03], [x, y, .675 + (y - .56) * -.12], ['#6fe08a', '#7cc4e8', b, '#ffd23f'][i], [-.12, 0, 0], { glow: 1 }])]],
+  fan: ['Sports fan', (a, b, sk) => [...torso(a, .9), ...limbs(a, sk, .43, .2), ['tor', [.6, .5, 1.1], [0, .8, .02], b, [1.4, 0, 0]], ...[0, 1, 2, 3].map(i => ['box', [.19, .13, .07], [-.17, .62 - i * .13, -.35 + i * .012], i % 2 ? '#ffffff' : b, [.08, 0, 0]]), ['cyl', [.93, .05, .65], [0, .2, 0], b], ['box', [.3, .08, .04], [0, .6, .31], b], ['box', [.09, .34, .04], [.08, .44, .32], b, [0, 0, -.35]], ['cyl', [.09, .7, .09], [.56, .72, .28], sk, [.2, 0, -.2]], ['box', [.42, .46, .2], [.64, 1.22, .32], b], ['box', [.16, .56, .2], [.7, 1.66, .32], b], ['box', [.16, .14, .22], [.41, 1.2, .32], b], ['box', [.08, .3, .02], [.64, 1.22, .21], a]]],
+  scientist: ['Scientist', (a, b, sk) => [...torso(a, .84), ['box', [.26, .56, .12], [0, .5, -.27], b, [.12, 0, 0]], ['box', [.12, .5, .07], [-.18, .54, -.31], darker(a, .9), [.12, 0, -.24]], ['box', [.12, .5, .07], [.18, .54, -.31], darker(a, .9), [.12, 0, .24]], ['box', [.15, .13, .05], [.28, .44, -.3], darker(a, .86)], ...limbs(a, '#7cc4e8', .41, .2), ['cyl', [.76, .3, .76], [0, .34, .62], '#4fd07a', null, { top: .62 }], ['cyl', [.47, .28, .47], [0, .63, .62], '#dff6ff', null, { top: .4 }], ['cyl', [.18, .36, .18], [0, .88, .62], '#dff6ff'], ['cyl', [.25, .06, .25], [0, 1.05, .62], '#ffffff'], ['sph', .15, [.08, 1.2, .62], '#6fe08a', null, { glow: 1 }], ['sph', .1, [-.07, 1.36, .62], '#6fe08a', null, { glow: 1 }]]],
   space: ['Space suit', (a, b, sk) => [['sph', [1.02, 1, .76], [0, .44, 0], a], ...limbs(a, b, .48, .29), ['tor', [.72, .6, 1], [0, .84, 0], b, [1.5, 0, 0]], ['box', [.4, .26, .1], [0, .48, -.36], '#c4cad6'], ['sph', .07, [-.1, .52, -.42], '#ff6b5a'], ['sph', .07, [0, .52, -.42], '#ffd35e'], ['sph', .07, [.1, .52, -.42], '#6fe08a'], ['box', [.72, .72, .3], [0, .56, .46], '#dfe4ee'], ['cyl', [.2, .6, .2], [-.2, .56, .64], b], ['cyl', [.2, .6, .2], [.2, .56, .64], b]]],
 };
 const ring = (n, f) => { const o = []; for (let i = 0; i < n; i++) { const p = f(i, i / n * 6.283); if (p) o.push(p); } return o; };
@@ -698,6 +706,7 @@ const HAIR = {
   buzz: ['Buzz cut', b => [['sph', [.73, .56, .71], [0, 1.33, .05], b]]],
   spiky: ['Spiky', b => [['sph', [.76, .46, .72], [0, 1.4, .07], b], ['sph', [.72, .56, .36], [0, 1.22, .21], b], ...ring(16, i => { const e = i * 2.4, r = Math.sqrt(i / 16) * .3; return ['cone', [.15, .26, .15], [Math.cos(e) * r, 1.64 - r * .35, .03 + Math.sin(e) * r], i % 3 ? b : darker(b, 1.5), [Math.sin(e) * r * 2 - .25, 0, -Math.cos(e) * r * 2]]; })]],
   curtain: ['Curtains', b => [['sph', [.78, .52, .72], [0, 1.4, .08], b], ['sph', [.74, .5, .34], [0, 1.2, .23], b], ...both(s => [['sph', [.44, .2, .34], [s * .18, 1.5, -.19], b, [.4, 0, -s * .55]], ['sph', [.36, .16, .4], [s * .13, 1.63, -.02], darker(b, 1.45), [0, 0, -s * .4]], ['sph', [.12, .26, .2], [s * .34, 1.32, -.1], b, [0, 0, s * .2]]])]],
+  sweep: ['Side sweep', b => [['sph', [.77, .52, .72], [0, 1.4, .08], b], ['sph', [.73, .5, .34], [0, 1.2, .23], b], ['sph', [.64, .2, .36], [.05, 1.5, -.17], b, [.4, 0, -.26]], ['sph', [.54, .17, .42], [-.03, 1.62, -.03], darker(b, 1.4), [0, 0, -.2]], ['sph', [.3, .13, .22], [.21, 1.43, -.25], darker(b, 1.4), [.3, 0, -.5]], ...both(s => [['sph', [.1, .24, .2], [s * .345, 1.31, -.06], b]])]],
   waves: ['Waves', b => [['sph', [.82, .6, .76], [0, 1.36, .08], b], ['sph', [.74, .82, .4], [0, 1.08, .24], b], ...both(s => [['sph', [.42, .2, .3], [s * .17, 1.47, -.2], b, [.4, 0, -s * .5]], ['sph', [.14, .36, .2], [s * .34, 1.3, -.14], b, [0, 0, s * .2]]]), ['sph', [.5, .22, .22], [0, .8, .28], b]]],
   curls: ['Curls', b => [cap(b), ['sph', [.7, .5, .34], [0, 1.2, .22], b], ...ring(28, (i, e) => { e *= 2; const low = i >= 14, z = Math.sin(e); return low && z < -.35 ? null : ['sph', .2, [Math.cos(e) * .37, (low ? 1.16 : 1.36) + i % 3 * .025, .05 + z * .35], i % 3 ? b : darker(b, 1.5)]; }), ...ring(12, (i, e) => ['sph', .23, [Math.cos(e) * .23, 1.57 + i % 2 * .04, .04 + Math.sin(e) * .23], i % 3 ? b : darker(b, 1.5)]), ['sph', .28, [0, 1.65, .04], b]]],
   afro: ['Afro', b => [['sph', [1.12, .96, 1], [0, 1.52, .16], b], ...ring(18, (i, e) => ['sph', .32, [Math.cos(e) * .46, 1.5 + (i % 3 - 1) * .2, .18 + Math.sin(e) * .4 + (Math.sin(e) < -.3 ? .14 : 0)], i % 2 ? b : darker(b, 1.3)])]],
@@ -708,7 +717,7 @@ const HAIR = {
   bald: ['Bald', () => []],
 };
 const FACE = {
-  none: ['Clean', () => []], stubble: ['Stubble', (h, sk) => [['sph', [.66, .42, .62], [0, .95, -.03], '#' + new T.Color(sk).lerp(new T.Color(h), .22).getHexString()]]],
+  none: ['Clean', () => []], stubble: ['Stubble', (h, sk) => [['sph', [.66, .42, .62], [0, .95, -.03], '#' + new T.Color(sk).lerp(new T.Color(h), .32).getHexString()]]],
   stache: ['Mustache', h => both(s => [['sph', [.27, .13, .15], [s * .11, 1.045, -.37], h, [0, 0, s * .22]], ['sph', [.18, .09, .11], [s * .25, 1.03, -.34], h, [0, 0, s * .35]], ['sph', [.08, .14, .08], [s * .335, 1.09, -.3], h, [0, 0, -s * .3]]])],
   beard: ['Beard', h => [['sph', [.7, .52, .5], [0, .9, -.08], h], ['sph', [.46, .32, .24], [0, .8, -.24], h], ...both(s => [['sph', [.2, .08, .12], [s * .1, 1.045, -.35], h, [0, 0, s * .2]], ['sph', [.12, .4, .3], [s * .32, 1.04, -.06], h]]), ['dome', [.2, .12, .12], [0, .985, -.345], '#ffffff', [PI, 0, 0]]]],
   goatee: ['Goatee', h => [['sph', [.2, .2, .14], [0, .83, -.27], h], ...both(s => [['sph', [.16, .05, .08], [s * .08, 1.04, -.345], h, [0, 0, s * .2]]])]],
@@ -717,6 +726,7 @@ const FACE = {
 const HATS = {
   none: ['None', () => []],
   cap: ['Backwards cap', a => [['dome', [.82, .74, .82], [0, 1.36, .05], a], ['cyl', [.88, .09, .88], [0, 1.38, .05], '#fff4e4'], ['sph', [.52, .07, .56], [0, 1.37, .52], a, [.22, 0, 0]], ['sph', .08, [0, 1.74, .05], '#fff4e4']]],
+  ball: ['Ball cap', a => [['dome', [.82, .78, .82], [0, 1.36, .05], a], ['cyl', [.84, .07, .84], [0, 1.37, .05], darker(a, .7)], ['sph', [.56, .07, .62], [0, 1.37, -.46], a, [-.16, 0, 0]], ['sph', .08, [0, 1.76, .05], darker(a, .7)]]],
   bucket: ['Bucket hat', a => [['cyl', [.8, .3, .8], [0, 1.56, .03], a, null, { top: .8 }], ['cyl', [1.16, .1, 1.16], [0, 1.42, .03], darker(a, .8), null, { top: .74 }], ['cyl', [.82, .07, .82], [0, 1.48, .03], '#fff1d6']]],
   crown: ['Crown', a => [['tor', [.6, .6, .9], [0, 1.58, .05], '#ffd35e', [1.5, 0, 0]], ...ring(8, (i, e) => ['cone', [.14, .3, .14], [Math.cos(e) * .3, 1.74, .05 + Math.sin(e) * .3], '#ffd35e']), ...ring(8, (i, e) => ['sph', .09, [Math.cos(e) * .3, 1.9, .05 + Math.sin(e) * .3], a])]],
   beanie: ['Beanie', a => [['dome', [.84, .82, .84], [0, 1.36, .05], a], ['cyl', [.91, .16, .91], [0, 1.4, .05], '#fff4e4'], ['sph', .24, [0, 1.82, .05], '#fff4e4']]],
@@ -737,7 +747,7 @@ const EYEWEAR = {
   star: ['Star glasses', () => [...both(s => ring(5, (i, e) => ['oct', [.13, .13, .05], [s * .16 + Math.cos(e + .31) * .07, 1.2 + Math.sin(e + .31) * .07, -.37], '#ff4f8a'])), ['box', [.1, .03, .03], [0, 1.21, -.37], '#ff4f8a']]],
 };
 /* Hair gives way to hats, point by point. Full hats: anything above the rim is tucked inside it. [rim height, inner radius] */
-const RIM = { cap: [1.34, .35], bucket: [1.38, .35], beanie: [1.33, .36], chef: [1.4, .3], helmet: [1.38, .36], firehat: [1.38, .35], officer: [1.37, .34], hard: [1.38, .35], western: [1.4, .28], wizard: [1.4, .3], grad: [1.37, .32], crown: [1.52, .24] };
+const RIM = { cap: [1.34, .35], ball: [1.34, .35], bucket: [1.38, .35], beanie: [1.33, .36], chef: [1.4, .3], helmet: [1.38, .36], firehat: [1.38, .35], officer: [1.37, .34], hard: [1.38, .35], western: [1.4, .28], wizard: [1.4, .3], grad: [1.37, .32], crown: [1.52, .24] };
 const tuck = ([rim, r], top) => v => { if (v[1] <= rim) return; const z = v[2] - .05, d = Math.hypot(v[0], z); if (d > r) { v[0] *= r / d; v[2] = .05 + z * r / d; v[1] = rim; } else v[1] = Math.min(v[1], rim + top); };
 /* headphones press a groove into tall hair, a party hat presses a dent */
 const groove = v => { if (v[1] < .95) return; const m = .345 + Math.max(0, Math.abs(v[2] - .04) - .1) * 1.1; if (v[1] < 1.36) { if (Math.abs(v[0]) > m) v[0] = Math.sign(v[0]) * m; } else { const y = v[1] - 1.36, d = Math.hypot(v[0], y); if (d > m) { v[0] *= m / d; v[1] = 1.36 + y * m / d; } } };
@@ -759,11 +769,22 @@ const VOICES = [['Very deep', 105], ['Deep', 130], ['Medium', 180], ['High', 240
 /* The starting crew. Everything here can be changed or removed in the game. */
 const CREW = [
   { id: 'emma', name: 'Emma', skin: '#dc9c76', hair: 'long', hc: '#50301f', face: 'none', eyes: 'none', hat: 'none', outfit: 'doctor', c1: '#ffffff', c2: '#2fa8a0', kart: '#f4f7f4', trim: '#2fa8a0', style: 0, voice: 4, edge: 1 },
-  { id: 'grant', name: 'Grant', skin: '#dba27c', hair: 'curls', hc: '#15120f', face: 'blush', eyes: 'none', hat: 'bucket', hc2: '#6f8f5a', outfit: 'fishing', c1: '#ffc93a', c2: '#2f6f8f', kart: '#2f6f9f', trim: '#ffc93a', style: 1, voice: 2 },
+  { id: 'grant', name: 'Grant', skin: '#dba27c', hair: 'curls', hc: '#15120f', face: 'none', eyes: 'none', hat: 'none', outfit: 'engineer', c1: '#7cc4e8', c2: '#26304a', kart: '#2f64c0', trim: '#ffffff', style: 1, voice: 2 },
   { id: 'mattia', name: 'Mattia', skin: '#d6a07e', hair: 'waves', hc: '#241812', face: 'stubble', eyes: 'none', hat: 'none', outfit: 'suit', c1: '#26304a', c2: '#b8323f', kart: '#343d50', trim: '#e0b84a', style: 2, voice: 1 },
   { id: 'robbie', name: 'Robbie', skin: '#ecb898', hair: 'spiky', hc: '#543a28', face: 'none', eyes: 'none', hat: 'none', outfit: 'beach', c1: '#2f64c0', c2: '#e03c31', kart: '#d8392f', trim: '#ffffff', style: 3, voice: 0 },
   { id: 'henry', name: 'Henry', skin: '#f0bca2', hair: 'curtain', hc: '#6e5036', face: 'stache', eyes: 'none', hat: 'none', outfit: 'flannel', c1: '#2f7350', c2: '#173d2b', kart: '#cf6a2c', trim: '#ffe2a0', style: 4, voice: 1 },
-  { id: 'sam', name: 'Sam', skin: '#e2a888', hair: 'curls', hc: '#2e2018', face: 'none', eyes: 'shades', hat: 'cap', outfit: 'polo', c1: '#ff9aa8', c2: '#28406e', kart: '#7cc4e8', trim: '#ffffff', style: 5, voice: 2 },
+  { id: 'sam', name: 'Sam', skin: '#f0bca2', hair: 'sweep', hc: '#8a5f3c', face: 'none', eyes: 'none', hat: 'none', outfit: 'engineer', c1: '#c4ccd8', c2: '#15161c', kart: '#c9a35a', trim: '#08080a', style: 0, voice: 2 },
+  { id: 'barth', name: 'Barth', skin: '#e2a888', hair: 'sweep', hc: '#2e2018', face: 'stubble', eyes: 'none', hat: 'none', outfit: 'engineer', c1: '#343d50', c2: '#ff8a2f', kart: '#343d50', trim: '#ff8a2f', style: 2, voice: 1 },
+  { id: 'bobby', name: 'Bobby', skin: '#f0bca2', hair: 'buzz', hc: '#6e5036', face: 'none', eyes: 'shades', hat: 'none', outfit: 'space', c1: '#ffffff', c2: '#ff8a2f', kart: '#ffffff', trim: '#2f64c0', style: 1, voice: 2 },
+  { id: 'beef', name: 'Beef', skin: '#f0bca2', hair: 'curls', hc: '#6e5036', face: 'none', eyes: 'none', hat: 'none', outfit: 'lifter', c1: '#15161c', c2: '#8a5230', kart: '#d8392f', trim: '#15161c', style: 3, voice: 0 },
+  { id: 'shep', name: 'Shep', skin: '#f0bca2', hair: 'curtain', hc: '#a8743f', face: 'none', eyes: 'none', hat: 'hard', hc2: '#ffc93a', outfit: 'builder', c1: '#ff8a2f', c2: '#7cc4e8', kart: '#ffc93a', trim: '#15161c', style: 4, voice: 1 },
+  { id: 'justin', name: 'Justin', skin: '#e2a888', hair: 'curtain', hc: '#15120f', face: 'none', eyes: 'none', hat: 'none', outfit: 'suit', c1: '#26304a', c2: '#b8323f', kart: '#26304a', trim: '#e0b84a', style: 2, voice: 1 },
+  { id: 'piece', name: 'Piece', skin: '#f0bca2', hair: 'buzz', hc: '#6e5036', face: 'blush', eyes: 'none', hat: 'helmet', hc2: '#ffc93a', outfit: 'cyclist', c1: '#ffc93a', c2: '#08080a', kart: '#8fd46a', trim: '#15161c', style: 5, voice: 3 },
+  { id: 'arty', name: 'Arty', skin: '#dba27c', hair: 'buzz', hc: '#15120f', face: 'stache', eyes: 'none', hat: 'beanie', hc2: '#343d50', outfit: 'coder', c1: '#8a94a8', c2: '#4fc3b0', kart: '#2fa8a0', trim: '#15161c', style: 0, voice: 1 },
+  { id: 'evan', name: 'Evan', skin: '#f0bca2', hair: 'spiky', hc: '#7a5a3a', face: 'none', eyes: 'none', hat: 'none', outfit: 'fan', c1: '#15161c', c2: '#ffc93a', kart: '#15161c', trim: '#ffc93a', style: 5, voice: 3 },
+  { id: 'ross', name: 'Ross', skin: '#e2a888', hair: 'waves', hc: '#8a5230', face: 'none', eyes: 'shades', hat: 'ball', hc2: '#15161c', outfit: 'fishing', c1: '#8a94a8', c2: '#2f7350', kart: '#2f7350', trim: '#c9a35a', style: 1, voice: 0 },
+  { id: 'aaron', name: 'Aaron', skin: '#f0bca2', hair: 'buzz', hc: '#50301f', face: 'stubble', eyes: 'none', hat: 'cap', hc2: '#15161c', outfit: 'scientist', c1: '#ffffff', c2: '#343d50', kart: '#7a52c8', trim: '#8fd46a', style: 4, voice: 1 },
+  { id: 'wes', name: 'Wes', skin: '#f0bca2', hair: 'curtain', hc: '#d8a850', face: 'none', eyes: 'round', hat: 'none', outfit: 'builder', c1: '#ffc93a', c2: '#26304a', kart: '#ff8a2f', trim: '#ffffff', style: 3, voice: 2 },
 ];
 const RACERS = [];
 function racer(b) { const s = STYLES[b.style] || STYLES[0], k = b.edge ? 1.1 : 1; return { id: b.id, name: b.name, look: b, st: s.st.map(v => v * k), pace: s.pace * (b.edge ? 1.005 : 1), kart: b.kart, trim: b.trim, voice: (VOICES[b.voice] || VOICES[2])[1] }; }
@@ -1023,6 +1044,16 @@ function cleanBuddy(b) {
 const MAX = 24; function cleanCrew(a) { const seen = new Set(), out = (Array.isArray(a) ? a : []).slice(0, MAX).map(cleanBuddy); for (const b of out) { while (seen.has(b.id)) b.id = 'b' + Math.random().toString(36).slice(2, 10); seen.add(b.id); } return out.length ? out : clone(Models.CREW); }
 { const ok = Array.isArray(save.crew) && save.crew.every(b => b && b.id); save.crew = cleanCrew(save.crew); if (!ok) try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} } if (!save.best || typeof save.best !== 'object') save.best = {};
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
+/* One time: add the newer buddies to a crew saved before they existed. */
+if (!save.squad) {
+  const same = (a, b) => JSON.stringify(cleanBuddy(a)) === JSON.stringify(cleanBuddy(b));
+  for (const was of [
+  { id: 'grant', name: 'Grant', skin: '#dba27c', hair: 'curls', hc: '#15120f', face: 'blush', eyes: 'none', hat: 'bucket', hc2: '#6f8f5a', outfit: 'fishing', c1: '#ffc93a', c2: '#2f6f8f', kart: '#2f6f9f', trim: '#ffc93a', style: 1, voice: 2 },
+  { id: 'sam', name: 'Sam', skin: '#e2a888', hair: 'curls', hc: '#2e2018', face: 'none', eyes: 'shades', hat: 'cap', outfit: 'polo', c1: '#ff9aa8', c2: '#28406e', kart: '#7cc4e8', trim: '#ffffff', style: 5, voice: 2 },
+]) save.crew = save.crew.map(b => b.id === was.id && same(b, was) ? cleanBuddy(Models.CREW.find(c => c.id === was.id)) : b);
+  for (const b of Models.CREW) if (save.crew.length < MAX && !save.crew.some(c => c.id === b.id)) save.crew.push(cleanBuddy(b));
+  save.squad = 1; store();
+}
 
 /* touch */
 const I = { x: 0, want: 0, keys: {}, tilt: 0, zero: 0, tiltOn: false, last: 0 };
@@ -1446,16 +1477,12 @@ const cupStars = () => Object.values(save.cups).reduce((a, r) => a + (r >= 1 && 
 const parts = () => ({ cups: cupStars(), medals: C.reduce((a, c) => a + medalAt(c.id, 0) + medalAt(c.id, 1) + medalAt(c.id, 2), 0), dares: FLAT.reduce((a, d) => a + d.step, 0) });
 const stars = () => { const p = parts(); return p.cups + p.medals + p.dares; }, MAXSTARS = 48 + 72 + MAXDARE;
 
-const SPOTS = [15, 27, 39, 50, 61, 72, 83, 94, 104, 114, 124, 134, 144, 154, 164, 174, 184, 195];
 const UNLOCKS = [
-  { s: 10, t: 'cup', k: [2], name: 'The Mixtape Cup' }, { s: 20, t: 'cart', k: [3], name: 'The Shopper cart' }, { s: 24, t: 'look', k: ['outfit:chef', 'hat:chef'], keep: 'look:chef', name: 'Chef outfit and hat' }, { s: 33, t: 'look', k: ['outfit:space'], keep: 'look:space', name: 'Space suit' }, { s: 44, t: 'cup', k: [3], name: 'The Marathon Cup' }, { s: 56, t: 'look', k: ['outfit:gown', 'hat:crown'], keep: 'look:gown', name: 'Ball gown and crown' },
-  { s: 66, t: 'cart', k: [4], name: 'The Couch cart' }, { s: 78, t: 'look', k: ['outfit:hero', 'eyes:star'], keep: 'look:hero', name: 'Superhero suit and star glasses' }, { s: 90, t: 'mirror', keep: 'mirror', name: 'Mirror class' }, { s: 190, t: 'cart', k: [5], name: 'The Golden cart' },
-  ...SPOTS.map((s, i) => ({ s, t: 'slot', n: 7 + i, name: 'Crew spot ' + (7 + i) })),
+  { s: 10, t: 'cup', k: [2], name: 'The Mixtape Cup' }, { s: 20, t: 'cart', k: [3], name: 'The Shopper cart' }, { s: 44, t: 'cup', k: [3], name: 'The Marathon Cup' }, { s: 66, t: 'cart', k: [4], name: 'The Couch cart' }, { s: 90, t: 'mirror', keep: 'mirror', name: 'Mirror class' }, { s: 190, t: 'cart', k: [5], name: 'The Golden cart' },
 ].sort((a, b) => a.s - b.s);
-UNLOCKS.forEach(u => { u.own = u.t === 'slot' ? u.n <= save.bonus : save.keep.includes(u.keep || u.t + ':' + (u.k || [''])[0]); });
+UNLOCKS.forEach(u => { u.own = save.keep.includes(u.keep || u.t + ':' + (u.k || [''])[0]); });
 const need = (t, k) => { const u = UNLOCKS.find(u => u.t === t && (k == null || u.k.includes(k))); return u && !u.own && stars() < u.s ? u.s : 0; };
-const slots = () => Math.min(24, Math.max(save.bonus, 6 + SPOTS.filter(s => stars() >= s).length));
-const slotNeed = n => (n <= slots() ? 0 : SPOTS[n - 7]), nextSlot = () => UNLOCKS.find(u => u.t === 'slot' && u.n === slots() + 1);
+const slots = () => 24, slotNeed = () => 0, nextSlot = () => undefined;
 
 /* report card grades: 6 is A+ */
 const GRADE = ['', 'D', 'C', 'B', 'B+', 'A', 'A+'], grade = pct => pct >= 1 ? 6 : pct >= .88 ? 5 : pct >= .75 ? 4 : pct >= .6 ? 3 : pct >= .42 ? 2 : 1;
@@ -1518,7 +1545,7 @@ window.Prog = { GOLD, targets, medal, medalAt, best, DARES, MAXSTARS, MAXDARE, s
 const J = {}, add = (words, o) => words.split(' ').forEach(w => { J[w.replace(/_/g, ' ')] = o; }), g = (outfit, hat, c1, c2, kart, trim, x) => ({ outfit, hat: hat || 'none', c1, c2, kart, trim, ...x });
 add('doctor physician surgeon pediatrician cardiologist dermatologist veterinarian vet dentist orthodontist', g('doctor', 0, '#ffffff', '#2fa8a0', '#f4f7f4', '#2fa8a0', { style: 0 }));
 add('nurse paramedic emt medic pharmacist midwife therapist hygienist', g('doctor', 0, '#7cc4e8', '#2f6f9f', '#ffffff', '#d8392f', { style: 5 }));
-add('scientist chemist biologist researcher physicist inventor', g('doctor', 0, '#ffffff', '#7a52c8', '#7a52c8', '#8fd46a', { eyes: 'round', style: 0 }));
+add('scientist chemist biologist researcher physicist inventor', g('scientist', 0, '#ffffff', '#7a52c8', '#7a52c8', '#8fd46a', { eyes: 'round', style: 0 }));
 add('businessman businesswoman business executive ceo boss manager banker accountant consultant investor broker realtor salesman saleswoman sales salesperson lawyer attorney politician president agent analyst finance recruiter spy', g('suit', 0, '#26304a', '#b8323f', '#343d50', '#e0b84a', { style: 2 }));
 add('groom james_bond bond secret_agent bodyguard magician', g('suit', 0, '#15161c', '#15161c', '#15161c', '#c4ccd8', { eyes: 'shades', style: 2 }));
 add('cyclist biker bicyclist triathlete bike cycling', g('cyclist', 'helmet', '#ffc93a', '#d8392f', '#ffc93a', '#15161c', { hc2: '#d8392f', style: 5 }));
@@ -1527,7 +1554,8 @@ add('firefighter fireman firewoman', g('fire', 'firehat', '#c49a5a', '#ffe14a', 
 add('police cop officer policeman policewoman sheriff detective security guard trooper', g('police', 'officer', '#2f4a8a', '#15161c', '#ffffff', '#15161c', { hc2: '#26304a', style: 2 }));
 add('pilot captain aviator sailor flight_attendant navy', g('police', 'officer', '#ffffff', '#15161c', '#ffffff', '#2f64c0', { hc2: '#ffffff', style: 2 }));
 add('soldier army marine veteran military', g('police', 'cap', '#6a7a4a', '#3a4028', '#6a7a4a', '#3a4028', { hc2: '#5a6a3e', style: 3 }));
-add('builder construction contractor carpenter engineer architect electrician roofer welder foreman surveyor bricklayer mason', g('builder', 'hard', '#ff8a2f', '#2f64c0', '#ffc93a', '#15161c', { hc2: '#ffc93a', style: 4 }));
+add('builder construction contractor carpenter electrician roofer welder foreman surveyor bricklayer mason', g('builder', 'hard', '#ff8a2f', '#2f64c0', '#ffc93a', '#15161c', { hc2: '#ffc93a', style: 4 }));
+add('engineer architect draftsman inspector designer_engineer', g('engineer', 0, '#7cc4e8', '#26304a', '#2f64c0', '#ffffff', { style: 0 }));
 add('mechanic plumber handyman janitor pipefitter fitter repairman technician', g('overalls', 'cap', '#2f64c0', '#c4ccd8', '#2f64c0', '#ff8a2f', { hc2: '#26304a', style: 4 }));
 add('farmer gardener rancher landscaper farm', g('overalls', 'western', '#2f6f9f', '#d8392f', '#2f7350', '#ffc93a', { hc2: '#e0c070', style: 1 }));
 add('painter artist sculptor illustrator designer', g('overalls', 'beanie', '#fff4e4', '#7a52c8', '#ff4f8a', '#ffc93a', { hc2: '#b8323f', style: 0 }));
@@ -1540,10 +1568,13 @@ add('graduate grad valedictorian scholar', g('robe', 'grad', '#26304a', '#ffc93a
 add('judge priest pastor monk', g('robe', 0, '#15161c', '#ffffff', '#15161c', '#e0b84a', { style: 3 }));
 add('wizard witch sorcerer mage', g('robe', 'wizard', '#7a52c8', '#ffc93a', '#7a52c8', '#ffc93a', { hc2: '#7a52c8', style: 0 }));
 add('rockstar rocker musician guitarist drummer singer band punk rapper popstar', g('rock', 0, '#15161c', '#ffffff', '#15161c', '#ff4f8a', { eyes: 'shades', style: 2 }));
-add('dj producer gamer streamer programmer coder developer nerd hacker podcaster youtuber influencer it', g('hoodie', 'phones', '#7a52c8', '#4fc3b0', '#15161c', '#4fc3b0', { hc2: '#4fc3b0', style: 0 }));
+add('programmer coder developer nerd hacker it software', g('coder', 0, '#343d50', '#4fc3b0', '#15161c', '#4fc3b0', { eyes: 'round', style: 0 }));
+add('dj producer gamer streamer podcaster youtuber influencer', g('hoodie', 'phones', '#7a52c8', '#4fc3b0', '#15161c', '#4fc3b0', { hc2: '#4fc3b0', style: 0 }));
 add('athlete footballer football quarterback basketball soccer baseball hockey volleyball runner sprinter coach player rugby lacrosse goalie', g('jersey', 0, '#d8392f', '#ffffff', '#d8392f', '#ffffff', { style: 5 }));
 add('golfer golf tennis caddie frat fratboy preppy', g('polo', 'cap', '#ff9aa8', '#28406e', '#7cc4e8', '#ffffff', { hc2: '#ffffff', style: 5 }));
-add('bodybuilder trainer lifter weightlifter gym strongman boxer surfer swimmer lifeguard jacked', g('beach', 0, '#d8392f', '#ffffff', '#d8392f', '#ffffff', { style: 3 }));
+add('powerlifter lifter weightlifter strongman bodybuilder gym', g('lifter', 0, '#15161c', '#5a3424', '#d8392f', '#15161c', { style: 3 }));
+add('fan sports_fan superfan sports tailgater', g('fan', 0, '#15161c', '#ffc93a', '#ffc93a', '#15161c', { style: 5 }));
+add('trainer boxer surfer swimmer lifeguard jacked', g('beach', 0, '#d8392f', '#ffffff', '#d8392f', '#ffffff', { style: 3 }));
 add('fisherman fisher angler fishing', g('fishing', 'bucket', '#ffc93a', '#2f6f8f', '#2f6f9f', '#ffc93a', { hc2: '#6f8f5a', style: 1 }));
 add('hiker camper explorer ranger climber adventurer photographer tourist', g('fishing', 'bucket', '#cf6a2c', '#2f7350', '#2f7350', '#cf6a2c', { hc2: '#d8b070', style: 1 }));
 add('lumberjack woodsman hipster brewer trucker', g('flannel', 'beanie', '#b8323f', '#15161c', '#6a4426', '#b8323f', { hc2: '#343d50', style: 4 }));
@@ -1708,7 +1739,7 @@ let loadN = 0; async function loading(c, fn) { const n = ++loadN, l = $('load'),
 
 /* the crew. Racers are built fresh from the saved crew whenever it changes */
 const pick = a => a[Math.floor(Math.random() * a.length)], mix = a => { for (let i = a.length; i-- > 1;) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const SKIN = ['#fbd8c0', '#f0bca2', '#e2a888', '#dba27c', '#c68a62', '#a86c48', '#80503a', '#5a3626'], HAIRC = ['#08080a', '#ffffff', '#15120f', '#2e2018', '#50301f', '#6e5036', '#a8743f', '#d8a850', '#f0dc9c', '#b8442c', '#9a9aa4', '#ff7ab0', '#5a8cf0', '#4fc3b0', '#8f5ae0'], PAINT = ['#08080a', '#ffffff', '#ff5a4a', '#ff8a2f', '#ffc93a', '#8fd46a', '#2f7350', '#2fa8a0', '#7cc4e8', '#2f6f9f', '#2f64c0', '#26304a', '#7a52c8', '#ff9aa8', '#ff4f8a', '#b8323f', '#cf6a2c', '#6a4426', '#c4ccd8', '#343d50', '#15161c'];
+const SKIN = ['#fbd8c0', '#f0bca2', '#e2a888', '#dba27c', '#c68a62', '#a86c48', '#80503a', '#5a3626'], HAIRC = ['#08080a', '#ffffff', '#15120f', '#2e2018', '#50301f', '#6e5036', '#a8743f', '#d8a850', '#f0dc9c', '#b8442c', '#9a9aa4', '#ff7ab0', '#5a8cf0', '#4fc3b0', '#8f5ae0'], PAINT = ['#08080a', '#ffffff', '#c9a35a', '#ff5a4a', '#ff8a2f', '#ffc93a', '#8fd46a', '#2f7350', '#2fa8a0', '#7cc4e8', '#2f6f9f', '#2f64c0', '#26304a', '#7a52c8', '#ff9aa8', '#ff4f8a', '#b8323f', '#cf6a2c', '#6a4426', '#c4ccd8', '#343d50', '#15161c'];
 const keys = o => Object.keys(o), open = (k, o) => keys(o).filter(v => !Prog.need('look', k + ':' + v));
 function randomLook(b = {}) { const c1 = pick(PAINT), kart = pick(PAINT); return UI.cleanBuddy({ ...b, skin: pick(SKIN), hair: pick(keys(M.HAIR)), hc: pick(HAIRC.slice(2, 11)), face: Math.random() < .55 ? 'none' : pick(keys(M.FACE)), eyes: Math.random() < .65 ? 'none' : pick(open('eyes', M.EYEWEAR)), hat: Math.random() < .5 ? 'none' : pick(open('hat', M.HATS)), hc2: pick(PAINT), outfit: pick(open('outfit', M.OUTFITS)), c1, c2: pick(PAINT.filter(c => c !== c1)), kart, trim: pick(PAINT.filter(c => c !== kart)), style: Math.floor(Math.random() * M.STYLES.length), voice: Math.floor(Math.random() * M.VOICES.length) }); }
 const GUESTS = ['Guest A', 'Guest B', 'Guest C', 'Guest D', 'Guest E'].map((name, i) => ({ ...randomLook({ name }), id: 'guest' + i }));
@@ -1717,7 +1748,7 @@ const me = () => { const i = save.crew.findIndex(b => b.id === save.racer); if (
 function field() { const need = save.guests || save.crew.length < 2 ? 6 - save.crew.length : 0; M.RACERS.length = 0; save.crew.concat(need > 0 ? GUESTS.slice(0, need) : []).forEach(b => M.RACERS.push(M.racer(b))); return M.RACERS; }
 
 /* A race holds twelve karts. A bigger crew takes turns, and you are always in. */
-const cast = mine => mix(M.RACERS.map((_, i) => i).filter(i => i !== mine)).slice(0, 11);
+const FIELD = 12, cast = mine => mix(M.RACERS.map((_, i) => i).filter(i => i !== mine)).slice(0, FIELD - 1);
 const hush = () => { Sound.engine(0, 0, false); Sound.drive({ on: false, v: 0, rv: 0, rs: 0, rp: 0 }); };
 function attract() { field(); G.start({ course: Math.floor(Math.random() * C.length), cls: 1, grid: [me()].concat(cast(me())).map((q, i) => ({ racer: q, kind: i % 3 })), attract: true }); G.karts.forEach(k => { k.v = 18; }); Sound.stop(); hush(); }
 function title() { show('title'); attract(); }
