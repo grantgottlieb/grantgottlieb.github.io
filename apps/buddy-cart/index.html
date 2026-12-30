@@ -773,7 +773,8 @@ const CREW = [
   { id: 'mattia', name: 'Mattia', skin: '#d6a07e', hair: 'waves', hc: '#241812', face: 'stubble', eyes: 'none', hat: 'none', outfit: 'suit', c1: '#26304a', c2: '#b8323f', kart: '#343d50', trim: '#e0b84a', style: 2, voice: 1 },
   { id: 'robbie', name: 'Robbie', skin: '#ecb898', hair: 'spiky', hc: '#543a28', face: 'none', eyes: 'none', hat: 'none', outfit: 'beach', c1: '#2f64c0', c2: '#e03c31', kart: '#d8392f', trim: '#ffffff', style: 3, voice: 0 },
   { id: 'henry', name: 'Henry', skin: '#f0bca2', hair: 'curtain', hc: '#6e5036', face: 'stache', eyes: 'none', hat: 'none', outfit: 'flannel', c1: '#2f7350', c2: '#173d2b', kart: '#cf6a2c', trim: '#ffe2a0', style: 4, voice: 1 },
-  { id: 'sam', name: 'Sam', skin: '#f0bca2', hair: 'sweep', hc: '#8a5f3c', face: 'none', eyes: 'none', hat: 'none', outfit: 'engineer', c1: '#c4ccd8', c2: '#15161c', kart: '#c9a35a', trim: '#08080a', style: 0, voice: 2 },
+  { id: 'sama', name: 'Sam A', skin: '#e2a888', hair: 'curls', hc: '#2e2018', face: 'none', eyes: 'shades', hat: 'cap', outfit: 'polo', c1: '#ff9aa8', c2: '#28406e', kart: '#7cc4e8', trim: '#ffffff', style: 5, voice: 2 },
+  { id: 'sam', name: 'Sam D', skin: '#f0bca2', hair: 'sweep', hc: '#8a5f3c', face: 'none', eyes: 'none', hat: 'none', outfit: 'engineer', c1: '#c4ccd8', c2: '#15161c', kart: '#c9a35a', trim: '#08080a', style: 0, voice: 2 },
   { id: 'barth', name: 'Barth', skin: '#e2a888', hair: 'sweep', hc: '#2e2018', face: 'stubble', eyes: 'none', hat: 'none', outfit: 'engineer', c1: '#343d50', c2: '#ff8a2f', kart: '#343d50', trim: '#ff8a2f', style: 2, voice: 1 },
   { id: 'bobby', name: 'Bobby', skin: '#f0bca2', hair: 'buzz', hc: '#6e5036', face: 'none', eyes: 'shades', hat: 'none', outfit: 'space', c1: '#ffffff', c2: '#ff8a2f', kart: '#ffffff', trim: '#2f64c0', style: 1, voice: 2 },
   { id: 'beef', name: 'Beef', skin: '#f0bca2', hair: 'curls', hc: '#6e5036', face: 'none', eyes: 'none', hat: 'none', outfit: 'lifter', c1: '#15161c', c2: '#8a5230', kart: '#d8392f', trim: '#15161c', style: 3, voice: 0 },
@@ -1045,14 +1046,16 @@ const MAX = 24; function cleanCrew(a) { const seen = new Set(), out = (Array.isA
 { const ok = Array.isArray(save.crew) && save.crew.every(b => b && b.id); save.crew = cleanCrew(save.crew); if (!ok) try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} } if (!save.best || typeof save.best !== 'object') save.best = {};
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
 /* One time: add the newer buddies to a crew saved before they existed. */
-if (!save.squad) {
+if (!(save.squad >= 2)) {
   const same = (a, b) => JSON.stringify(cleanBuddy(a)) === JSON.stringify(cleanBuddy(b));
   for (const was of [
   { id: 'grant', name: 'Grant', skin: '#dba27c', hair: 'curls', hc: '#15120f', face: 'blush', eyes: 'none', hat: 'bucket', hc2: '#6f8f5a', outfit: 'fishing', c1: '#ffc93a', c2: '#2f6f8f', kart: '#2f6f9f', trim: '#ffc93a', style: 1, voice: 2 },
   { id: 'sam', name: 'Sam', skin: '#e2a888', hair: 'curls', hc: '#2e2018', face: 'none', eyes: 'shades', hat: 'cap', outfit: 'polo', c1: '#ff9aa8', c2: '#28406e', kart: '#7cc4e8', trim: '#ffffff', style: 5, voice: 2 },
 ]) save.crew = save.crew.map(b => b.id === was.id && same(b, was) ? cleanBuddy(Models.CREW.find(c => c.id === was.id)) : b);
-  for (const b of Models.CREW) if (save.crew.length < MAX && !save.crew.some(c => c.id === b.id)) save.crew.push(cleanBuddy(b));
-  save.squad = 1; store();
+  const d = Models.CREW.find(c => c.id === 'sam');
+  save.crew = save.crew.map(b => b.id === 'sam' && same(b, { ...d, name: 'Sam' }) ? cleanBuddy(d) : b);
+  for (const b of Models.CREW) if ((!save.squad || b.id === 'sama') && save.crew.length < MAX && !save.crew.some(c => c.id === b.id)) save.crew.push(cleanBuddy(b));
+  save.squad = 2; store();
 }
 
 /* touch */
