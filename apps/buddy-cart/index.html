@@ -1070,6 +1070,7 @@ pad.addEventListener('pointermove', e => { if (touches.has(e.pointerId)) { touch
 for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) pad.addEventListener(n, e => { if (touches.delete(e.pointerId)) sides(); });
 /* Safety net: if the phone drops a finger lift, trust its own count of fingers on the glass. */
 const lift = () => { if (touches.size) { touches.clear(); sides(); } };
+addEventListener('orientationchange', () => lift());
 for (const n of ['touchend', 'touchcancel']) document.addEventListener(n, e => { if (!e.touches.length) lift(); }, { passive: true });
 const B = {}; function hold(id, down, up) { const el = $(id), s = new Set(); el.addEventListener('pointerdown', e => { e.preventDefault(); s.add(e.pointerId); try { el.setPointerCapture(e.pointerId); } catch (_) {} B[id] = true; el.classList.add('on'); down && down(); }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(n, e => { s.delete(e.pointerId); if (!s.size) { B[id] = false; el.classList.remove('on'); } }); el.addEventListener('contextmenu', e => e.preventDefault()); }
 hold('bItem', () => { G.input.item = true; }); hold('bBrake'); hold('bGas');
@@ -1153,6 +1154,33 @@ let ren; try { ren = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: t
 let pr = Math.min(devicePixelRatio || 1, 2); const cam = new T.PerspectiveCamera(70, 1, .3, 1300);
 let vw = 0, vh = 0; function size() { vw = innerWidth; vh = innerHeight; ren.setPixelRatio(pr); ren.setSize(vw, vh, false); cam.aspect = vw / vh; }
 addEventListener('resize', size); size();
+const VP = document.querySelector('meta[name=viewport]'), VPC = VP ? VP.content : '';
+let rot = [];
+const shifted = () =>
+  Math.abs(window.scrollY || 0) > .5 ||
+  Math.abs(window.scrollX || 0) > .5 ||
+  (window.visualViewport && Math.abs(visualViewport.offsetTop) > .5) ||
+  Math.abs(document.body.getBoundingClientRect().top) > .5;
+function settle(last) {
+  if (innerWidth !== vw || innerHeight !== vh) size();
+  const el = document.activeElement;
+  if ((el && /INPUT|TEXTAREA/.test(el.tagName)) || !shifted()) return;
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = document.body.scrollTop = 0;
+  if (last && VP && shifted()) {
+    VP.content = VPC + ',viewport-fit=cover';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      VP.content = VPC;
+      window.scrollTo(0, 0);
+    }));
+  }
+}
+function turned() {
+  rot.forEach(clearTimeout);
+  rot = [0, 120, 350, 800, 1500].map((t, i) => setTimeout(() => settle(i > 2), t));
+}
+for (const n of ['resize', 'orientationchange', 'pageshow']) addEventListener(n, turned);
+document.addEventListener('visibilitychange', turned);
 const fovFor = f => cam.aspect >= 1 ? f : Math.min(96, 2 * Math.atan(Math.tan(f * Math.PI / 360) / Math.pow(cam.aspect, .62)) * 180 / Math.PI);
 
 /* particles */
